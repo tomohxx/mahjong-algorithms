@@ -47,6 +47,14 @@ ExternalProject_Add(score-calculator
   BUILD_ALWAYS OFF
 )
 
+ExternalProject_Add(rank-predictor
+  GIT_REPOSITORY https://github.com/tomohxx/rank-predictor.git
+  GIT_TAG main
+  CMAKE_ARGS ${COMMON_CMAKE_ARGS}
+  STEP_TARGETS build install
+  BUILD_ALWAYS OFF
+)
+
 configure_package_config_file(
   cmake/MahjongConfig.cmake.in
   ${CMAKE_CURRENT_BINARY_DIR}/MahjongConfig.cmake

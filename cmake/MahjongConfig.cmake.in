@@ -4,7 +4,8 @@ if(NOT Mahjong_FIND_COMPONENTS)
     calsht
     calsht_dw
     waits_predictor
-    score_calculator)
+    score_calculator
+    rank_predictor)
 endif()
 
 set(Mahjong_calsht_FOUND FALSE)
@@ -53,6 +54,18 @@ if("score_calculator" IN_LIST Mahjong_FIND_COMPONENTS)
     add_library(Mahjong::score_calculator ALIAS ScoreCalculator::score_calculator)
   endif()
   set(Mahjong_score_calculator_FOUND TRUE)
+endif()
+
+set(Mahjong_rank_predictor_FOUND FALSE)
+
+if("rank_predictor" IN_LIST Mahjong_FIND_COMPONENTS)
+  if(NOT TARGET RankPredictor::rank_predictor)
+    include("${CMAKE_CURRENT_LIST_DIR}/RankPredictorConfig.cmake")
+  endif()
+  if(NOT TARGET Mahjong::rank_predictor)
+    add_library(Mahjong::rank_predictor ALIAS RankPredictor::rank_predictor)
+  endif()
+  set(Mahjong_rank_predictor_FOUND TRUE)
 endif()
 
 check_required_components(Mahjong)
