@@ -55,6 +55,14 @@ ExternalProject_Add(rank-predictor
   BUILD_ALWAYS OFF
 )
 
+ExternalProject_Add(shanten-dp-cpp
+  GIT_REPOSITORY https://github.com/tomohxx/shanten-dp-cpp.git
+  GIT_TAG main
+  CMAKE_ARGS ${COMMON_CMAKE_ARGS}
+  STEP_TARGETS build install
+  BUILD_ALWAYS OFF
+)
+
 configure_package_config_file(
   cmake/MahjongConfig.cmake.in
   ${CMAKE_CURRENT_BINARY_DIR}/MahjongConfig.cmake
